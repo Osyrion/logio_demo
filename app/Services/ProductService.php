@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Contracts\ProductCacheInterface;
 use App\Contracts\ProductCounterInterface;
 use App\Contracts\ProductRepositoryInterface;
+use App\DTO\Product;
 
 /**
  * Implements the workflow from the assignment:
@@ -14,7 +15,7 @@ use App\Contracts\ProductRepositoryInterface;
  *  1. Check cache → return if hit
  *  2. Fetch from repository (ES or MySQL) → store in cache
  *  3. Increment hit counter
- *  4. Return product data
+ *  4. Return product
  */
 readonly class ProductService
 {
@@ -24,7 +25,7 @@ readonly class ProductService
         private ProductCounterInterface    $counter,
     ) {}
 
-    public function getProduct(string $id): array
+    public function getProduct(string $id): Product
     {
         if ($this->cache->has($id)) {
             $product = $this->cache->get($id);

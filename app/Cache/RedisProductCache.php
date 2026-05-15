@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Cache;
 
 use App\Contracts\ProductCacheInterface;
+use App\DTO\Product;
 use Illuminate\Support\Facades\Redis;
 
 /**
@@ -23,16 +24,16 @@ class RedisProductCache implements ProductCacheInterface
         return (bool) Redis::exists(self::KEY_PREFIX . $id);
     }
 
-    public function get(string $id): ?array
+    public function get(string $id): ?Product
     {
         $raw = Redis::get(self::KEY_PREFIX . $id);
 
-        return $raw !== null ? json_decode($raw, true) : null;
+        return $raw !== null ? Product::fromArray(json_decode($raw, true)) : null;
     }
 
-    public function set(string $id, array $data): void
+    public function set(string $id, Product $product): void
     {
         // Infinite TTL as per spec — no expiry set
-        Redis::set(self::KEY_PREFIX . $id, json_encode($data));
+        Redis::set(self::KEY_PREFIX . $id, json_encode($product));
     }
 }

@@ -15,6 +15,6 @@ class ProductController extends Controller
     {
         $product = $this->service->getProduct($id);
 
-        return response()->json($product);
+        return response()->json($product);  // Product implements JsonSerializable
     }
 }
